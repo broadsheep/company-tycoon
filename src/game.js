@@ -42,7 +42,7 @@
   const BY_ID = {};
   FACTIONS.forEach(function (f) { BY_ID[f.id] = f; });
 
-  const SIZES = { player: 66, man: 54, woman: 52, dancer: 62, puppy: 48, truck: 220, panda: 100 };
+  const SIZES = { player: 72, man: 60, woman: 58, dancer: 70, puppy: 54, truck: 230, panda: 108 };
   const SPEEDS = { player: 215, man: 58, woman: 62, dancer: 44, puppy: 105 };
 
   const ACTIONS = {
@@ -110,6 +110,7 @@
 
   /* ---------------- DOM ---------------- */
   var cameraEl = document.getElementById('camera');
+  var cameraBg = document.getElementById('cameraBg');
   var stageEl = document.getElementById('stage');
   var entitiesEl = document.getElementById('entities');
   var toastRoot = document.getElementById('toastRoot');
@@ -251,6 +252,7 @@
     clearEntities();
     var fac = BY_ID[state.current] || BY_ID[state.home] || FACTIONS[0];
     stageEl.style.backgroundImage = 'url("' + fac.bg + '")';
+    if (cameraBg) cameraBg.style.backgroundImage = 'url("' + fac.bg + '")';
 
     var isHome = state.current === state.home;
 
@@ -1033,6 +1035,7 @@
       // 첫 실행: 임시로 배경만 깔고 선택 모달
       state.current = 'nhis';
       stageEl.style.backgroundImage = 'url("assets/bg-nhis.png")';
+      if (cameraBg) cameraBg.style.backgroundImage = 'url("assets/bg-nhis.png")';
       renderHud();
       pickFaction('start');
     } else {
