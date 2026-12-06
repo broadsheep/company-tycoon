@@ -155,7 +155,7 @@ actions(id, profile_id, type, cost, result, created_at)
   - 사람 · 동물 · 트럭 · 말풍선 · 미니맵/UI 오버레이가 **없는 청결한 상태**만 커밋한다.
   - 팔레트 256색 양자화로 장당 0.6MB 이하 유지(모바일 로딩).
 - 캐릭터 — `assets/<kind>.png`, 투명 PNG, 세로 256px 기준으로 트림. 발끝이 이미지 하단에 오도록 크롭한다.
-  - `man`, `woman`, `dancer`, `puppy`, `truck`, `panda`
+  - `man`, `woman`, `dancer`, `puppy`, `cat`, `tiger`, `truck`, `panda`
 - 새 공단/캐릭터 추가 시 `FACTIONS` 배열과 `SIZES/SPEEDS` 맵에만 등록하면 코드 수정 없이 동작.
 - 이미지 규칙: 아이소메트릭 픽셀아트, 외곽선 1px 수준, 배경 투명(캐릭터) / 청결한 마당(배경), 텍스트 라벨 금지.
 

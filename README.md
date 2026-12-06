@@ -35,6 +35,7 @@ assets/
   bg-hira.png         # 건강보험심사평가원 앞마당
   man.png woman.png   # 직원 캐릭터 (투명 PNG)
   dancer.png puppy.png
+  cat.png tiger.png   # 마당 배회 동물 (고양이 · 호랑이)
   truck.png           # 붕어빵 트럭
   panda.png           # 창문 뜯는 판다 (테러 유닛)
 DESIGN.md             # 1~3단계 로드맵 · 에셋/폴더 규칙
