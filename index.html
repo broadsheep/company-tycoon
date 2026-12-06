@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0d1626">
+<meta name="description" content="4대 공단 대항전 아이소메트릭 픽셀 웹게임 — company-tycoon 1단계">
+<title>company-tycoon · 4대 공단 대항전</title>
+<link rel="icon" href="assets/panda.png">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- 무대 -->
+  <div id="camera" aria-label="공단 앞마당">
+    <div id="stage">
+      <div id="entities"></div>
+    </div>
+  </div>
+
+  <!-- 상단 HUD -->
+  <header id="hud">
+    <div class="hud-row">
+      <div class="brand">
+        <span class="logo">🏢</span>
+        <span class="home-name" id="homeName">소속을 선택하세요</span>
+      </div>
+      <span class="spacer"></span>
+      <span class="stat-pill coin">🪙 <b id="statCoin">150</b></span>
+      <span class="stat-pill win">🪟 <b id="statWindows">0</b></span>
+      <span class="stat-pill score">⭐ <b id="statScore">100</b></span>
+    </div>
+
+    <div class="hud-row">
+      <div class="gauge">
+        <span>칼퇴</span>
+        <div class="bar"><div class="fill" id="gaugeFill"></div></div>
+        <span class="pct" id="gaugePct">14%</span>
+      </div>
+      <span class="spacer"></span>
+      <button type="button" class="icon-btn" id="btnMap" title="공단 지도" aria-label="공단 지도">🗺️</button>
+      <button type="button" class="icon-btn" id="btnLog" title="상황 기록" aria-label="상황 기록">📜</button>
+      <button type="button" class="icon-btn" id="btnHelp" title="도움말" aria-label="도움말">❓</button>
+    </div>
+
+    <div class="hud-row">
+      <nav class="faction-nav" id="factionNav" aria-label="공단 이동"></nav>
+    </div>
+  </header>
+
+  <!-- 하단 액션 바 -->
+  <footer id="actionBar">
+    <div id="ticker" role="status" aria-live="polite">
+      <span class="tag">앞마당</span>
+      <span class="txt" id="tickerText">마당을 탭하면 내 캐릭터가 걸어갑니다.</span>
+      <span class="more">기록 ›</span>
+    </div>
+
+    <div class="action-grid">
+      <button type="button" class="act" id="act-hire">
+        <span class="badge" style="display:none"></span>
+        <span class="ico">👔</span>
+        <span class="lbl">직원 소환</span>
+        <span class="cost">30 🪙</span>
+      </button>
+      <button type="button" class="act" id="act-dancer">
+        <span class="badge" style="display:none"></span>
+        <span class="ico">💃</span>
+        <span class="lbl">칼퇴 댄서</span>
+        <span class="cost">50 🪙</span>
+      </button>
+      <button type="button" class="act" id="act-truck">
+        <span class="badge" style="display:none"></span>
+        <span class="ico">🐟</span>
+        <span class="lbl">붕어빵 트럭</span>
+        <span class="cost">80 🪙</span>
+      </button>
+      <button type="button" class="act panda" id="act-panda">
+        <span class="badge" style="display:none"></span>
+        <span class="ico">🐼</span>
+        <span class="lbl">판다 테러</span>
+        <span class="cost">120 🪙</span>
+      </button>
+    </div>
+  </footer>
+
+  <div id="toastRoot"></div>
+  <div id="modalRoot"></div>
+</div>
+
+<noscript>
+  <p style="color:#fff;padding:20px">이 게임을 플레이하려면 JavaScript를 켜 주세요.</p>
+</noscript>
+<script src="src/game.js" defer></script>
+</body>
+</html>
