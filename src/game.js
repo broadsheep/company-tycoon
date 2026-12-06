@@ -439,9 +439,15 @@
     renderActions();
   }
 
+  var navSig = '';
   function renderNav() {
-    navEl.innerHTML = '';
     var now = Date.now();
+    var sig = state.current + '|' + state.home + '|' + state.terrors.map(function (t) {
+      return t.target + ':' + (t.end > now ? 1 : 0);
+    }).join(',');
+    if (sig === navSig) return;
+    navSig = sig;
+    navEl.innerHTML = '';
     FACTIONS.forEach(function (f) {
       var b = document.createElement('button');
       b.type = 'button';
@@ -913,7 +919,9 @@
   });
 
   function handleTap(clientX, clientY, target) {
-    var hitEl = target && target.closest ? target.closest('.entity') : null;
+    // 포인터 캡처 때문에 target이 카메라일 수 있으므로 화면 좌표로 다시 찾는다
+    var el = document.elementFromPoint(clientX, clientY) || target;
+    var hitEl = el && el.closest ? el.closest('.entity') : null;
     if (hitEl) {
       var found = entities.filter(function (e) { return e.el === hitEl; })[0];
       if (found) { interact(found); return; }

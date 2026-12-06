@@ -61,6 +61,16 @@ body {
   cursor: grabbing;
 }
 
+#cameraBg {
+  position: absolute;
+  inset: -8%;
+  background-position: center;
+  background-size: cover;
+  filter: blur(18px) brightness(0.34) saturate(0.85);
+  transform: scale(1.05);
+  pointer-events: none;
+}
+
 #stage {
   position: absolute;
   top: 0;
