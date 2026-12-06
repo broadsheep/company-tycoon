@@ -150,7 +150,7 @@
     var sprite = document.createElement('div');
     sprite.className = 'sprite';
     var img = document.createElement('img');
-    img.src = 'assets/' + (opts.sprite || (kind === 'player' ? 'man' : kind)) + '.png';
+    img.src = 'assets/' + (opts.sprite || (kind === 'player' ? 'man' : kind)) + '.png?v=4';
     img.alt = '';
     img.draggable = false;
     sprite.appendChild(img);
