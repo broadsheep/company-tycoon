@@ -1056,4 +1056,28 @@
   }
 
   boot();
+
+  // TEMP DEBUG (진단용, 배포 전 제거)
+  window.__T = {
+    info: function () {
+      return {
+        n: entities.length,
+        kinds: entities.map(function (e) { return e.kind; }),
+        playerIn: entities.indexOf(player),
+        playerElInDom: document.body.contains(player && player.el),
+        sameEl: entities.some(function (e) { return e.el === document.querySelector('.entity.player'); })
+      };
+    },
+    lastTap: null,
+    tap: function (x, y) {
+      var el = document.elementFromPoint(x, y);
+      window.__T.lastTap = {
+        hit: el ? el.tagName + '.' + el.className : null,
+        closest: el && el.closest ? (el.closest('.entity己') ? 'match' : 'none') : 'x',
+        closest2: el && el.closest ? (function () { var c = el.closest('.entity'); return c ? c.dataset.kind : null; })() : 'x'
+      };
+      handleTap(x, y, null);
+      return window.__T.lastTap;
+    }
+  };
 })();
