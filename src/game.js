@@ -1068,6 +1068,20 @@
         sameEl: entities.some(function (e) { return e.el === document.querySelector('.entity.player'); })
       };
     },
+    probe: function () {
+      var p = entities.filter(function (e) { return e.kind === 'player'; })[0];
+      var el = document.querySelector('.entity.player');
+      var before = p ? p.cooldown : -1;
+      interact(p);
+      return {
+        same: !!(p && p.el === el),
+        before: before,
+        after: p ? p.cooldown : -1,
+        now: Date.now(),
+        speech: !!(el && el.querySelector('.speech')),
+        sayType: typeof say
+      };
+    },
     lastTap: null,
     tap: function (x, y) {
       var el = document.elementFromPoint(x, y);
