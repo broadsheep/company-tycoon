@@ -225,6 +225,13 @@
   }
 
   function rnd(a, b) { return a + Math.random() * (b - a); }
+
+  // 받침 유무에 따라 '로/으로' 조사를 고른다
+  function withRo(word) {
+    var last = word.charCodeAt(word.length - 1);
+    var hasFinal = last >= 0xac00 && last <= 0xd7a3 && (last - 0xac00) % 28 !== 0;
+    return word + (hasFinal ? '으로' : '로');
+  }
   function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 
   function wanderTarget() {
@@ -295,7 +302,7 @@
   }
 
   function spawnPanda() {
-    var p = createEntity('panda', 1180, 712, { fixed: true, speed: 0, w: SIZES.panda });
+    var p = createEntity('panda', 1262, 742, { fixed: true, speed: 0, w: SIZES.panda });
     p.el.classList.add('chewing');
     p.sayAt = Date.now() + 1500;
     return p;
@@ -764,7 +771,7 @@
     state.score[state.home] = (state.score[state.home] || 0) + 4;
     var f = BY_ID[targetId];
     log('🐼 판다를 ' + f.name + '에 보냈습니다. 창문이 위험합니다! (−120🪙)', 'panda');
-    toast('🐼 판다가 ' + f.short + '로 출발했습니다!', 'panda');
+    toast('🐼 판다가 ' + withRo(f.short) + ' 출발했습니다!', 'panda');
     if (state.current === targetId) {
       spawnPanda();
     }
@@ -1019,7 +1026,7 @@
         state.coins += gain;
         if (Math.random() < 0.28 && player) floatAt(player.x + rnd(-30, 30), player.y - 110, '+' + gain + '🪙');
       }
-      state.gauge += 0.35 + st.dancer * 0.9 + (st.man + st.woman) * 0.12 + st.puppy * 0.08 + (st.truck ? 0.5 : 0);
+      state.gauge += 0.10 + st.dancer * 0.35 + (st.man + st.woman) * 0.04 + st.puppy * 0.03 + (st.truck ? 0.15 : 0);
       if (state.gauge >= 100) celebrate();
 
       var now = Date.now();
@@ -1057,41 +1064,4 @@
 
   boot();
 
-  // TEMP DEBUG (진단용, 배포 전 제거)
-  window.__T = {
-    info: function () {
-      return {
-        n: entities.length,
-        kinds: entities.map(function (e) { return e.kind; }),
-        playerIn: entities.indexOf(player),
-        playerElInDom: document.body.contains(player && player.el),
-        sameEl: entities.some(function (e) { return e.el === document.querySelector('.entity.player'); })
-      };
-    },
-    probe: function () {
-      var p = entities.filter(function (e) { return e.kind === 'player'; })[0];
-      var el = document.querySelector('.entity.player');
-      var before = p ? p.cooldown : -1;
-      interact(p);
-      return {
-        same: !!(p && p.el === el),
-        before: before,
-        after: p ? p.cooldown : -1,
-        now: Date.now(),
-        speech: !!(el && el.querySelector('.speech')),
-        sayType: typeof say
-      };
-    },
-    lastTap: null,
-    tap: function (x, y) {
-      var el = document.elementFromPoint(x, y);
-      window.__T.lastTap = {
-        hit: el ? el.tagName + '.' + el.className : null,
-        closest: el && el.closest ? (el.closest('.entity己') ? 'match' : 'none') : 'x',
-        closest2: el && el.closest ? (function () { var c = el.closest('.entity'); return c ? c.dataset.kind : null; })() : 'x'
-      };
-      handleTap(x, y, null);
-      return window.__T.lastTap;
-    }
-  };
 })();
