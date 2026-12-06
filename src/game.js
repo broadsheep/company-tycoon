@@ -42,8 +42,8 @@
   const BY_ID = {};
   FACTIONS.forEach(function (f) { BY_ID[f.id] = f; });
 
-  const SIZES = { player: 72, man: 60, woman: 58, dancer: 70, puppy: 54, truck: 230, panda: 108 };
-  const SPEEDS = { player: 215, man: 58, woman: 62, dancer: 44, puppy: 105 };
+  const SIZES = { player: 72, man: 60, woman: 58, dancer: 70, puppy: 54, cat: 46, tiger: 112, truck: 230, panda: 108 };
+  const SPEEDS = { player: 215, man: 58, woman: 62, dancer: 44, puppy: 105, cat: 96, tiger: 34 };
 
   const ACTIONS = {
     hire:   { icon: '👔', label: '직원 소환',   cost: 30 },
@@ -57,6 +57,8 @@
     woman: ['칼퇴 기원!', '커피 한 잔 마시고 싶당', '5시 59분 대기 중…', '오늘도 화이팅!'],
     dancer: ['칼퇴의 조건, 댄서 고용 완료!', '정시 퇴근 가보자고~', '흥이 오른다! 🎶'],
     puppy: ['멍멍! (퇴근시켜줘)', '붕어빵 꼬리 주세요 🐾', '꼬리 흔들흔들~'],
+    cat: ['냐옹~ (야근은 사양이야)', '쥐 잡았냐옹?', '해시계 위가 제일 따뜻해'],
+    tiger: ['어흥! 오늘도 건보 파이팅', '이 마당은 내 영역이다', '점심은 붕어빵이냐…'],
     truck: ['따끈따끈 팥붕·슈붕 나왔습니다~', '야근러들 모여라!', '오늘도 붕어빵 대박!'],
     panda: ['크크크… 창문 잘 뜯는다', '이 창문 내 거다', '냠냠, 유리 맛 좋아']
   };
@@ -270,6 +272,8 @@
       for (i = 0; i < st.woman; i++) spawnNpc('woman');
       for (i = 0; i < st.dancer; i++) spawnNpc('dancer');
       for (i = 0; i < st.puppy; i++) spawnNpc('puppy');
+      spawnNpc('cat', { speed: 110 });
+      spawnNpc('tiger', { speed: 30 });
       if (st.truck) spawnTruck();
     } else {
       // 방문한 공단의 상주 직원
@@ -277,6 +281,7 @@
       for (var k = 0; k < n; k++) {
         spawnNpc(k % 2 === 0 ? 'man' : 'woman', { speed: 44 });
       }
+      spawnNpc('cat', { speed: 110 });
     }
 
     // 판다 테러 목격
@@ -855,6 +860,10 @@
       floatAt(e.x, e.y - 96, '+12🪙');
       renderHud();
       save();
+      return;
+    }
+    if (e.kind === 'cat' || e.kind === 'tiger') {
+      say(e, pick(LINES[e.kind]));
       return;
     }
     if (e.kind === 'puppy') {
